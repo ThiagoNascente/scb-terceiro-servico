@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase Final</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="menuScreen" class="screen">
+        <h1>Fase Final</h1>
+        <div class="stats">Vitórias: <span id="winCount">0</span></div>
+        
+        <div class="controls">
+            <input type="text" id="roomNameInput" placeholder="Nome da Sala">
+            <button onclick="createRoom()">Criar Sala</button>
+            <button onclick="joinRoomFromInput()">Entrar na Sala</button>
+        </div>
+
+        <h3>Salas Disponíveis</h3>
+        <ul id="roomList"></ul>
+    </div>
+
+    <div id="lobbyScreen" class="screen hidden">
+        <h2>Sala: <span id="currentRoomName"></span></h2>
+        <p>Jogadores conectados: <span id="playerCount">0</span>/4</p>
+        <button onclick="startGame()">Iniciar Partida</button>
+        <button onclick="leaveRoom()">Sair da Sala</button>
+    </div>
+
+    <div id="gameScreen" class="screen hidden">
+        <button onclick="leaveRoom()" class="disconnect-btn">Desconectar</button>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+    </div>
+
+    <div id="endScreen" class="screen hidden">
+        <h2 id="endMessage"></h2>
+        <button onclick="returnToMenu()">Voltar ao Menu</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
